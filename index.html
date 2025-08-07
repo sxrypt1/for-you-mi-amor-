@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      padding: 1.5rem;
+      max-width: 100%;
+      margin: auto;
+      background: #5a0f0f;
+      color: #fbeae7;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: #fff0f0;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.2rem;
+      cursor: pointer;
+      background: #d1456b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    #letter {
+      white-space: pre-wrap;
+      margin-top: 2rem;
+      border: 1px solid #ccc;
+      padding: 1rem;
+      background-color: #fefefe;
+      color: #333;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    #easter-egg {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      color: #ffdee6;
+      display: none;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: transparent;
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: explode 3s ease-in-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) rotate(720deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💌</h1>
+
+  <label>write your name mi amor:
+    <input id="name" type="text" />
+  </label>
+
+  <label>Relationship Type:
+    <select id="relationship" disabled>
+      <option>going with the flow</option>
+    </select>
+  </label>
+
+  <label>Mood:
+    <select id="mood">
+      <option value="romantic">Romantic</option>
+      <option value="funny">Funny</option>
+      <option value="dramatic">Dramatic</option>
+      <option value="sweet">Sweet</option>
+      <option value="mysterious">Mysterious</option>
+    </select>
+  </label>
+
+  <button onclick="generateLetter()">Generate Letter</button>
+
+  <div id="letter"></div>
+  <div id="easter-egg">To my favourite person 💖</div>
+
+  <script>
+    const generatedQuotes = new Set();
+
+    const quoteCount = {
+      romantic: 6,
+      funny: 6,
+      dramatic: 6,
+      sweet: 6,
+      mysterious: 6
+    };
+
+    const letters = {
+      romantic: [
+        `Hi {name},
+
+There’s something about the way you exist in this world that makes it better to be in. You don’t try to be anything other than yourself, and that alone has kept me wanting to stay close.
+
+Always,  
+Dalla`,
+        `Dear {name},
+
+I’ve stayed in touch with you for reasons I can’t always explain. Maybe it’s the way you say things that stay with me, or the way you notice what others overlook.
+
+Yours,  
+Dalla`,
+        `Hey {name},
+
+You never had to ask for space in my life. You filled it quietly and naturally, like someone I didn’t realize I was hoping to meet.
+
+Warmly,  
+Dalla`,
+        `{name},
+
+There’s a quiet gravity to you. No big gestures, no expectations. Just this feeling that you matter more than most people I’ve known.
+
+With heart,  
+Dalla`,
+        `Hi {name},
+
+I’ve kept you in my life not because of what might happen, but because of what already does when we talk. That’s enough for me.
+
+Truly,  
+Dalla`,
+        `Hey {name},
+
+You have this way of making things feel calmer. More honest. That’s rare, and I’m lucky to know you.
+
+With sincerity,  
+Dalla`
+      ],
+
+      funny: [
+        `Hey {name},
+
+It’s honestly wild how you’re just naturally funny without trying. I stay in touch partly for the entertainment value, not gonna lie. (partly)
+
+Sincerely amused,  
+Dalla`,
+        `{name},
+
+I don’t know how you manage to be charming and slightly unhinged at the same time, but I respect it. You’ve got main character energy.
+
+Still laughing,  
+Dalla`,
+        `Hi {name},
+
+You're like the perfect glitch in the matrix. Every time we talk, it’s weird in the best way. And I keep showing up for more.
+
+In confusion and appreciation,  
+Dalla`,
+        `{name},
+
+You’re either secretly hilarious or accidentally brilliant. Either way, you’re fun to keep around and harder to forget than I expected.
+
+Reluctantly impressed,  
+Dalla`,
+        `Hey {name},
+
+You’re the only person I don’t get bored while texting. That might not sound deep, but in this economy, it’s a love language.
+
+Affectionately entertained,  
+Dalla`,
+        `{name},
+
+Let’s be real, part of me sticks around because you’re low-key the best part of my day. And also mildly chaotic. It's a good combo. (i miss you so much)
+
+Cheers,  
+Dalla`
+      ],
+
+      dramatic: [
+        `Dear {name},
+
+If I pulled away every time I felt uncertain, I would’ve missed out on knowing you. And honestly, that would’ve been the real tragedy.
+
+Still here,  
+Dalla`,
+        `{name},
+
+There’s an entire story I never expected to be part of, and somehow, you’re the first page I keep rereading.
+
+With intensity,  
+Dalla`,
+        `Hi {name},
+
+Some people pass through like background noise. You showed up like a plot twist, and I’m still trying to figure out how you did that.
+
+In awe,  
+Dalla`,
+        `{name},
+
+You confuse me in ways that make me curious, not cautious. That’s rare.
+
+No regrets,  
+Dalla`,
+        `Hey {name},
+
+You feel like something important I haven’t figured out yet. So no, I’m not going anywhere. Not until I understand.
+
+Unfinished,  
+Dalla`,
+        `Dear {name},
+
+You don’t feel like a moment. You feel like a thread I was supposed to follow. And that’s what I’m doing.
+
+With all seriousness,  
+Dalla`
+      ],
+
+      sweet: [
+        `Hi {name},
+
+You make ordinary things feel worth noticing. I think that’s one of the biggest reasons I still want you around.
+
+Gratefully,  
+Dalla`,
+        `{name},
+
+Some people drain you. You’re the opposite. Talking to you feels like a pause I didn’t know I needed.
+
+Peacefully,  
+Dalla`,
+        `Hey {name},
+
+I like how soft things feel when you’re in the conversation. Like maybe not everything has to be complicated to be meaningful.
+
+Warmly,  
+Dalla`,
+        `Dear {name},
+
+You’re a reminder that kindness isn’t extinct. That’s a good reason to keep someone close, don’t you think?
+
+Softly,  
+Dalla`,
+        `{name},
+
+I don’t know where things go. But I know it feels good when we talk. That’s enough for now.
+
+Steadily,  
+Dalla`,
+        `Hi {name},
+
+I don’t need a reason to care about you. But if I had to give one, it’s how you make things feel just a little brighter. (i lied you're literally the sun) 
+
+Lightly,  
+Dalla`
+      ],
+
+      mysterious: [
+        `Dear {name},
+
+There’s something about you I haven’t figured out, and that’s probably why I’m still here. Curiosity feels like gravity with you.
+
+Quietly,  
+Dalla`,
+        `{name},
+
+You don’t speak loudly, but somehow you echo. That kind of presence doesn’t go unnoticed.
+
+Listening still,  
+Dalla`,
+        `Hey {name},
+
+You exist like a question I don’t need to answer. And I think that’s why I’m still drawn to you.
+
+Curiously,  
+Dalla`,
+        `{name},
+
+You don’t push. You don’t pull. And yet, you remain in my mind like a shadow I don’t want to shake.
+
+Still wondering,  
+Dalla`,
+        `Hi {name},
+
+You feel like something rare that I haven’t quite named. That’s reason enough to stay in the orbit.
+
+Drifting nearby,  
+Dalla`,
+        `Dear {name},
+
+You don’t explain yourself, and yet I stay interested. I think that says more than words would.
+
+With mystery,  
+Dalla`
+      ]
+    };
+
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+
+        const size = Math.random() * 8 + 4 + "px";
+        confetti.style.width = size;
+        confetti.style.height = size;
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = Math.random() * 100 + "vh";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 80%)`;
+
+        const x = (Math.random() - 0.5) * 200 + "vw";
+        const y = (Math.random() - 0.5) * 200 + "vh";
+        confetti.style.setProperty("--x", x);
+        confetti.style.setProperty("--y", y);
+
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    function checkEasterEgg() {
+      if (generatedQuotes.size >= 30) {
+        document.getElementById("easter-egg").style.display = "block";
+        launchConfetti();
+      }
+    }
+
+    function getRandomLetter(mood, name) {
+      const options = letters[mood];
+      const index = Math.floor(Math.random() * options.length);
+      const quoteKey = `${mood}-${index}`;
+      generatedQuotes.add(quoteKey);
+      checkEasterEgg();
+      return options[index].replace(/{name}/g, name);
+    }
+
+    function generateLetter() {
+      const name = document.getElementById('name').value.trim();
+      const mood = document.getElementById('mood').value;
+      if (!name) {
+        alert("Please enter your name, mi amor.");
+        return;
+      }
+      const letter = getRandomLetter(mood, name);
+      document.getElementById('letter').innerText = letter;
+    }
+  </script>
+</body>
+</html>
